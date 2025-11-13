@@ -1,0 +1,11 @@
+python -m venv helmet_env
+D:\casco\helmet_env\Scripts\activate
+
+nvidia-smi
+
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126
+
+python -c "import torch; print('Versión de PyTorch:', torch.__version__); print('CUDA disponible:', torch.cuda.is_available()); print('Número de GPUs:', torch.cuda.device_count())"
+
+
+pip install -r requirements.txt

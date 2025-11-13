@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerta de Seguridad: Usa Tu Casco</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+    <style>
+        .video-container {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        video {
+            max-width: 100%;
+            border: 2px solid #dc3545;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-lg border-0">
+                    <div class="card-header bg-danger text-white text-center">
+                        <h2>🚨 Detección y Alertas de Seguridad</h2>
+                    </div>
+                    <div class="card-body">
+                        <!-- Stream de video en tiempo real -->
+                        <div class="video-container">
+                            <h4>Detección en vivo</h4>
+                            <img src="{{ url_for('video_feed') }}" alt="Video Feed" width="640" height="480">
+                        </div>
+
+                        <!-- Tabla de violaciones -->
+                        <h4 class="mt-4">Últimas Alertas de Violaciones</h4>
+                        {% if violaciones %}
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th>Foto</th>
+                                            <th>Fecha y Hora</th>
+                                            <th>Confianza</th>
+                                            <th>Descripción</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for violacion in violaciones %}
+                                        <tr class="animate-fade-in">
+                                            <td>
+                                                {% if violacion[3] %}
+                                                    <img src="{{ url_for('static', filename=violacion[3].replace('static/', '')) }}" alt="Sin Casco" style="max-width: 100px; max-height: 100px;">
+                                                {% else %}
+                                                    <span class="text-muted">Sin foto</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>{{ violacion[0] }}</td>
+                                            <td><span class="badge bg-warning">{{ "%.2f"|format(violacion[1]) }}</span></td>
+                                            <td>{{ violacion[2] }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <div class="text-center text-success">
+                                <h4>✅ ¡Excelente! No hay violaciones recientes.</h4>
+                                <p>Todos están usando casco correctamente.</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="card-footer bg-light text-center">
+                        <div class="alert alert-info">
+                            <h5>💡 Mensaje de Concientización</h5>
+                            <p><strong>¡La seguridad salva vidas!</strong> Usar casco reduce el riesgo de lesiones graves en un 70%. Recuerda: un casco hoy, una vida mañana. ¡Sé responsable y protege tu cabeza! 🛡️</p>
+                        </div>
+                        <a href="/" class="btn btn-danger">🔄 Actualizar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
